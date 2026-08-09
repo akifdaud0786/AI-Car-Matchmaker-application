@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+# deepagents pulls in langchain-google-genai, which requires pydantic>=2.12.5
+# and httpx>=0.28 — these are left as ranges (not exact pins) so pip's
+# resolver can satisfy both our app and deepagents' transitive deps.
+pydantic>=2.12.5,<3
+email-validator==2.2.0
+opentelemetry-api==1.27.0
+opentelemetry-sdk==1.27.0
+# anthropic left unpinned (deepagents -> langchain-anthropic requires a much
+# newer anthropic than 0.34.x, so pinning here causes a resolution conflict)
+anthropic>=0.69
+pytest==8.3.3
+httpx>=0.28,<1
+python-multipart==0.0.9
+deepagents==0.7.5
